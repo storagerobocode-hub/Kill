@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script src="js.js"></script>
+
+    <div class="notebook-container">
+        <!-- Editable text area with auto-save feature -->
+        <textarea id="notepad" class="notepad-textarea" placeholder="Type your notes here..."></textarea>
+    </div>
+
+    <!-- Add this button inside your .controls-panel div -->
+<button id="saveBtn" class="nav-btn">Save Note</button>
+
+<!-- Add this section below your notebook/flip-book container -->
+<div class="saved-notes-section">
+    <h2>Saved Notes List</h2>
+    <ul id="notesList" class="notes-list">
+        <!-- New notes will appear here dynamically -->
+    </ul>
+</div>
+
+
+
+
+</body>
+</html>

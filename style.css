@@ -1,0 +1,291 @@
+/* Base Page Settings */
+html {
+    font-size: 25px;
+}
+
+body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%), 
+                radial-gradient(at top left, #ffe6e6, transparent 50%),
+                radial-gradient(at bottom right, #e8f0fe, transparent 50%);
+    background-attachment: fixed;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0 auto;
+    max-width: 1200px;
+    padding: 20px;
+    font-family: 'Courier New', Courier, monospace;
+    box-sizing: border-box;
+    overflow: hidden;
+    
+    /* Super Small Page Scaling */
+    transform: scale(0.65);
+    transform-origin: top center;
+    
+}
+
+/* Control Navigation Panel */
+.controls-panel {
+    margin-bottom: 25px;
+    display: flex;
+    gap: 20px;
+    z-index: 10;
+}
+
+.nav-btn {
+    background: white;
+    border: 2px solid #ff6b6b;
+    color: #ff6b6b;
+    padding: 10px 24px;
+    border-radius: 25px;
+    cursor: pointer;
+    font-family: 'Courier New', monospace;
+    font-weight: bold;
+    font-size: 16px;
+    box-shadow: 0 4px 15px rgba(255, 107, 107, 0.2);
+    transition: all 0.3s ease;
+}
+
+.nav-btn:hover {
+    background: #ff6b6b;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 107, 107, 0.4);
+}
+
+/* 3D Flip Book Container */
+.flip-book {
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.2);
+    border-radius: 6px;
+    background: #dcdcdc;
+    z-index: 5;
+}
+
+.notebook-container {
+    background-color: #fffdf5;
+    width: 100%;
+    max-width: 600px;
+    min-height: 520px;
+    padding: 38px 30px 40px 60px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08), 
+                0 1px 3px rgba(0, 0, 0, 0.05);
+    position: relative;
+    border-radius: 12px;
+    background-image: linear-gradient(#e0e0e0 1px, transparent 1px);
+    background-size: 100% 30px;
+}
+
+/* Notebook Layout Pages */
+.notebook-page {
+    background-color: #fffdf5;
+    box-sizing: border-box;
+    padding: 45px 40px 45px 65px;
+    position: relative;
+    background-image: linear-gradient(#e2e2e2 1px, transparent 1px);
+    background-size: 100% 30px;
+}
+
+/* Vertical Margin Lines */
+.notebook-container::before,
+.notebook-page::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 45px;
+    width: 2px;
+    height: 100%;
+    background-color: #ff6b6b;
+}
+
+.notebook-page::before {
+    left: 50px;
+    background-color: #ff8585;
+}
+
+/* Left Page Setup */
+.notebook-page.page-left {
+    padding: 45px 65px 45px 40px;
+}
+
+.notebook-page.page-left::before {
+    left: auto;
+    right: 50px;
+}
+
+/* Extra Small Text Input Area */
+.notepad-textarea,
+.page-textarea {
+    width: 100%;
+    height: 19%;
+    min-height: 90px;
+    border: none;
+    background: transparent;
+    font-family: 'Courier New', Courier, monospace;
+    font-size: 18px;
+    line-height: 30px;
+    resize: none;
+    outline: none;
+    color: #2c3e50;
+    padding: 0;
+    margin: 0;
+    overflow: hidden;
+}
+
+/* Footer Page Numbering */
+.page-number-footer {
+    position: absolute;
+    bottom: 12px;
+    font-size: 13px;
+    color: #95a5a6;
+    font-weight: bold;
+}
+
+.page-left .page-number-footer { left: 25px; }
+.page-right .page-number-footer { right: 25px; }
+
+
+/* Styling specifically for the save button */
+#saveBtn {
+    border-color: #2ec4b6;
+    color: #2ec4b6;
+    box-shadow: 0 4px 15px rgba(46, 196, 182, 0.2);
+}
+
+#saveBtn:hover {
+    background: #2ec4b6;
+    color: white;
+    box-shadow: 0 6px 20px rgba(46, 196, 182, 0.4);
+}
+
+
+/* Styling for the new saved notes section below */
+.saved-notes-section {
+    margin-top: 40px;
+    width: 100%;
+    max-width: 600px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 25px;
+    border-radius: 12px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.05);
+    font-family: 'Courier New', Courier, monospace;
+    z-index: 10;
+}
+
+.saved-notes-section h2 {
+    margin-top: 0;
+    font-size: 20px;
+    color: #2c3e50;
+    border-bottom: 2px dashed #ff6b6b;
+    padding-bottom: 8px;
+}
+
+.notes-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    max-height: 300px;
+    overflow-y: auto; /* Adds a scrollbar if you have too many notes */
+}
+
+.note-item {
+    background: #fffdf5;
+    margin-bottom: 12px;
+    padding: 15px;
+    border-left: 4px solid #ff6b6b;
+    border-radius: 4px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+}
+
+.note-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #95a5a6;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.note-index {
+    color: #ff6b6b;
+}
+
+.note-text {
+    margin: 0;
+    font-size: 15px;
+    color: #34495e;
+    white-space: pre-wrap; /* Keeps line breaks intact */
+    line-height: 1.4;
+}
+
+
+.notes-list {
+    list-style: none;
+    padding: 0;
+}
+
+.note-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #fff8f8;
+    padding: 10px;
+    margin-bottom: 8px;
+    border-radius: 4px;
+    border: 1px solid #fffdfd;
+}
+
+.note-text-container {
+    font-size: 18px;
+    word-break: break-word;
+    max-width: 85%;
+}
+
+/* Клас, який перекреслює весь текст суцільною лінією */
+.crossed {
+    text-decoration: line-through !important;
+    color: #888;
+    opacity: 0.6;
+}
+
+.delete-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+
+/* Контейнер, який вишикує блоки в один ряд */
+.notes-grid-container {
+    display: flex;
+    justify-content: space-between; /* Рівномірний розподіл між блоками */
+    gap: 20px;                      /* Відступ між колонками */
+    width: 100%;
+    max-width: 1200px;              /* Максимальна ширина всього ряду */
+    margin: 20px auto;              /* Центрування контейнера на сторінці */
+}
+
+/* Стилі для кожного окремого блоку списку */
+.saved-notes-section {
+    flex: 1;                        /* Кожен блок матиме однакову ширину */
+    min-width: 250px;               /* Мінімальна ширина, щоб текст не стискався */
+    background: #f9f9f9;            /* Світлий фон (можна змінити під ваш дизайн) */
+    padding: 15px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+}
+
+/* Адаптивність: якщо екран замалий (наприклад, мобільний), блоки стануть один під одним */
+@media (max-width: 768px) {
+    .notes-grid-container {
+        flex-direction: column;
+    }
+}
+
+
+
+
+
+
